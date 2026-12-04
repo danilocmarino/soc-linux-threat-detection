@@ -209,7 +209,7 @@ soc-linux-threat-detection/
         ├── 03-child-processes.png
         ├── 04-ssh-failed-authentication.png
         ├── 05-ssh-successful-login.png
-        ├── 06-ssh-post-login-execution.png
+        ├── 06-ssh-post-login-execution.webp.png
         ├── 07-bash-history-discovery.png
         ├── 08-bash-history-analysis.png
         └── 09-bash-script-analysis.png
