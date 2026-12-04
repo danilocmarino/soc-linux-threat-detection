@@ -6,7 +6,7 @@ This project documents hands-on Linux security investigations inspired by the Tr
 
 The objective is to develop practical SOC Analyst skills through Linux audit log analysis, suspicious process investigation and threat detection.
 
-**Project Status:** In Progress
+**Project Status:** Completed
 
 ## Investigation Objectives
 
