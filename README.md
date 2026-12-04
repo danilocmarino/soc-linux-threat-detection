@@ -204,7 +204,7 @@ soc-linux-threat-detection/
 └── evidence/
     └── screenshots/
         ├── README.md
-        ├── Hostname.png
+        ├── 01-hostname.png
         ├── 02-parent-process.png
         ├── 03-child-processes.png
         ├── 04-ssh-failed-authentication.png
