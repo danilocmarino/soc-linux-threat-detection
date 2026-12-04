@@ -1,204 +1,169 @@
-# Bash History & Script Analysis
+# Linux Bash History and Script Analysis
 
-## 1. Executive Summary
+## 1. Investigation Overview
 
-This investigation examines Linux Bash history and shell
-script content to identify potentially suspicious activity
-and correlate findings with previously observed audit logs.
+This investigation demonstrates how a SOC analyst can examine Bash command history, identify system discovery activities and correlate historical command entries with Linux audit telemetry.
 
-The objective is to distinguish legitimate administrative
-activity from potentially malicious system discovery.
+The objective was to investigate command history artefacts and analyse a custom diagnostic Bash script within an authorised personal SOC home lab.
 
-## 2. Investigation Environment
+All activities and evidence were generated within a personally controlled Ubuntu virtual machine.
 
-- Platform: TryHackMe
-- Operating System: Ubuntu Linux
-- Tools: Bash, Auditd, Ausearch, Find and Cat
-- Framework: MITRE ATT&CK
+## 2. Lab Environment
+
+| Component | Details |
+|---|---|
+| Operating System | Ubuntu 24.04.5 LTS |
+| Virtualisation | Oracle VirtualBox |
+| Hostname | danilo-VirtualBox |
+| User Account | danilo |
+| Shell | Bash |
+| Monitoring Tool | auditd |
+| Investigation Tools | ls, grep, cat and ausearch |
+| Investigation Date | 4 December 2026 |
+| Environment | Personal SOC Home Lab |
 
 ## 3. Bash History Discovery
 
-### Objective
-
-Locate Bash history files within user home directories.
-
-### Command
+The Bash history file was identified using the following command:
 
 ```bash
-sudo find /home -type f -name ".bash_history" 2>/dev/null
+ls -la ~/.bash_history
 ```
 
-### Evidence
-
-![Bash History Discovery](../evidence/screenshots/07-bash-history-discovery.webp.png)
+![Bash History Discovery](../evidence/screenshots/07-bash-history-discovery.png)
 
 ### Findings
 
-A Bash history file was identified within a user home
-directory, providing a source of evidence for further
-command-line investigation.
+| Field | Value |
+|---|---|
+| File Name | .bash_history |
+| File Path | /home/danilo/.bash_history |
+| Owner | danilo |
+| Group | danilo |
+| File Size | 3794 bytes |
+| Permissions | 600 (rw-------) |
+| Last Modification | 4 December 2026, 13:45 |
+
+The file permissions indicate that the owner has read and write access, while group members and other users have no access through standard file permission bits.
+
+The Bash history file provides a useful artefact for investigating previously entered shell commands.
 
 ## 4. Bash History Analysis
 
-### Objective
-
-Review historical commands and identify script-related
-activity.
-
-### Command
+The history file was filtered to identify relevant laboratory commands without unnecessarily exposing unrelated command history.
 
 ```bash
-sudo cat /home/itsupport/.bash_history
+grep -nE '^(whoami|hostname|uname -a|id|pwd|bash debug\.sh)$' ~/.bash_history
 ```
 
-### Evidence
-
-![Bash History Analysis](../evidence/screenshots/08-bash-history-analysis.webp.png)
+![Bash History Analysis](../evidence/screenshots/08-bash-history-analysis.png)
 
 ### Findings
 
-The command history contained evidence of:
+| Line Number | Command | Purpose |
+|---|---|---|
+| 18 | pwd | Current working directory identification |
+| 97 | whoami | Current user identification |
+| 98 | hostname | Host identification |
+| 99 | uname -a | Operating system discovery |
+| 100 | id | User and group identification |
+| 101 | pwd | Current working directory identification |
 
-- Shell script editing.
-- Bash script execution.
-- Modification of file execution permissions.
-- Session termination.
+The sequence recorded between lines 97 and 101 matches the commands intentionally entered during the SSH post-login investigation.
 
-These findings were consistent with the previously
-observed process execution activity.
+Four of these commands were independently identified in audit session 10 through Linux audit telemetry.
 
-Bash history alone does not establish whether every
-recorded command completed successfully.
+The pwd command was also present in the Bash history. As a Bash builtin, it does not normally generate a separate execve event.
 
-## 5. Static Script Analysis
+The command bash debug.sh was not present in the filtered history output. Its execution was independently established through audit records during the process analysis investigation.
 
-### Objective
+## 5. Bash Script Analysis
 
-Inspect the script without executing it and determine
-its apparent purpose.
+The custom diagnostic script was examined using the following command:
 
-### Evidence
+```bash
+cat -n ~/debug.sh
+```
 
-![Bash Script Analysis](../evidence/screenshots/09-bash-script-analysis.webp.png)
+![Bash Script Analysis](../evidence/screenshots/09-bash-script-analysis.png)
 
-### Findings
+### Script Contents
 
-The script contained commands associated with system
-diagnostics and information gathering.
+```bash
+#!/bin/bash
 
-| Command | Purpose |
-|---|---|
-| hostname | Host identification |
-| uname -a | Operating system information |
-| lscpu | CPU information |
-| uptime | System uptime |
-| free -h | Memory utilisation |
-| df -hT | Filesystem information |
-| ps | Process information |
+# Personal SOC Home Lab
+# System diagnostics script
 
-The observed functionality was consistent with an
-administrative system diagnostics script.
+hostname
+uname -a
+lscpu
+uptime
+free -h
+df -h
+ps aux
+```
 
-## 6. Evidence Correlation
+The script was created specifically for this personal SOC home lab to generate controlled system discovery and process execution telemetry.
+
+### Command Analysis
+
+| Line | Command | Purpose |
+|---|---|---|
+| 6 | hostname | Host identification |
+| 7 | uname -a | Operating system and kernel information |
+| 8 | lscpu | CPU architecture and hardware information |
+| 9 | uptime | System uptime and load information |
+| 10 | free -h | Memory utilisation |
+| 11 | df -h | Filesystem utilisation |
+| 12 | ps aux | Running process enumeration |
+
+The script contains legitimate diagnostic commands. Similar commands may also be observed during adversarial system reconnaissance, depending on the execution context.
+
+## 6. Cross-Investigation Correlation
+
+The script contents were correlated with the process execution events identified during the first investigation.
+
+| Process | PID | PPID | Execve Result |
+|---|---|---|---|
+| hostname | 3623 | 3622 | Success |
+| uname | 3624 | 3622 | Success |
+| lscpu | 3625 | 3622 | Success |
+| uptime | 3626 | 3622 | Success |
+| free | 3627 | 3622 | Success |
+| df | 3628 | 3622 | Success |
+| ps | 3629 | 3622 | Success |
+
+All seven processes were associated with the Bash parent process, PID 3622, which executed the diagnostic script.
+
+The audit records provided independent evidence of executable invocation.
+
+The Bash history was also correlated with the SSH post-login investigation, where four external commands were identified within audit session 10.
+
+### Related Investigations
+
+- [Linux Process Execution Analysis](process-analysis.md)
+- [SSH Authentication and Post-Login Activity Investigation](ssh-brute-force.md)
+
+## 7. Evidence Correlation Diagram
 
 ```mermaid
 graph TD
-    A["Bash History Discovery"]
-    B["Historical Command Analysis"]
-    C["Static Script Analysis"]
-    D["Auditd Process Correlation"]
-    E["Behavioural Assessment"]
-    F["Likely Administrative Activity"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
+    A["Linux Endpoint Investigation"]
+    A --> B["Bash History"]
+    A --> C["Diagnostic Script"]
+    B --> D["System Discovery Commands"]
+    D --> E["SSH Audit Session 10"]
+    C --> F["bash debug.sh - PID 3622"]
+    F --> G["Seven Child Processes"]
+    E --> H["Linux Audit Telemetry"]
+    G --> H
+    H --> I["Authorised Laboratory Activity"]
 ```
 
-The Bash history and script content provided additional
-context for the previously observed discovery commands.
+## 8. MITRE ATT&CK Mapping
 
-[Related Process Investigation](process-analysis.md)
-
-## 7. MITRE ATT&CK Mapping
-
-| Tactic | Technique | ID |
+| Technique ID | Technique | Observed Behaviour |
 |---|---|---|
-| Discovery | System Information Discovery | T1082 |
-| Discovery | Process Discovery | T1057 |
-| Execution | Unix Shell | T1059.004 |
-
-These mappings describe behaviours that may also be
-used by adversaries. They do not establish malicious
-intent.
-
-## 8. Incident Assessment
-
-| Category | Assessment |
-|---|---|
-| Activity | System diagnostics |
-| Preliminary Risk | Low |
-| Malicious Intent | Not established |
-| Likely Explanation | Administrative activity |
-| Confidence | Moderate |
-| Investigation Status | Initial analysis completed |
-
-## 9. Investigation Limitations
-
-- Bash history can be modified or deleted.
-- Historical commands do not prove successful execution.
-- Static script content does not prove every command ran.
-- The available evidence does not establish user intent.
-- Additional contextual evidence may be required.
-
-## 10. Security Recommendations
-
-- Monitor unexpected shell script execution.
-- Correlate Bash history with Linux audit records.
-- Establish normal administrative activity baselines.
-- Investigate unusual script permission changes.
-- Monitor sensitive files and directories.
-- Avoid classifying legitimate administrative commands
-  as malicious without sufficient context.
-
-## 11. Conclusion
-
-This investigation demonstrates the importance of
-correlating multiple sources of evidence before
-classifying security events.
-
-The observed script behaviour was consistent with
-legitimate system diagnostics. No confirmed malicious
-activity was established from the available evidence.
-
-The investigation highlights the importance of
-contextual analysis and false positive reduction
-within Security Operations.
-
-## 12. Skills Demonstrated
-
-- Linux Security
-- Bash History Analysis
-- Static Script Analysis
-- Audit Log Correlation
-- Threat Detection
-- False Positive Analysis
-- Incident Triage
-- MITRE ATT&CK Mapping
-- Technical Documentation
-
-## References
-
-- [GNU Bash History Facilities](https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html)
-- [MITRE ATT&CK - System Information Discovery](https://attack.mitre.org/techniques/T1082/)
-- [MITRE ATT&CK - Process Discovery](https://attack.mitre.org/techniques/T1057/)
-- [MITRE ATT&CK - Unix Shell](https://attack.mitre.org/techniques/T1059/004/)
-- [Linux Ausearch Documentation](https://man7.org/linux/man-pages/man8/ausearch.8.html)
-
-## Disclaimer
-
-This investigation was conducted in an authorised
-training environment for educational and defensive
-cybersecurity purposes.
+| T1059.004 | Unix Shell | Bash command and script execution |
+| T1082 | System Information Discovery | Hostname
