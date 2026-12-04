@@ -40,6 +40,7 @@ All activities were conducted within an authorised Ubuntu virtual machine for ed
 - [Practical SOC Skills](#practical-soc-skills-demonstrated)
 - [Evidence Repository](#evidence-repository)
 - [Investigation Limitations](#investigation-limitations)
+- [Laboratory Setup Guide](lab-setup/README.md)
 
 
 ## Project Objectives
@@ -216,6 +217,8 @@ soc-linux-threat-detection/
 │   ├── process-analysis.md
 │   ├── ssh-brute-force.md
 │   └── bash-history-analysis.md
+├── lab-setup/
+│   └── README.md
 └── evidence/
     └── screenshots/
         ├── README.md
@@ -284,7 +287,6 @@ By combining Linux audit telemetry, SSH authentication logs and Bash history art
 
 Planned improvements to this project include:
 
-- Reproducible laboratory setup documentation.
 - Documented SSH authentication detection logic.
 - Linux process execution detection rules.
 - Detection validation and false-positive testing.
