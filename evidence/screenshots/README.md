@@ -24,7 +24,7 @@ All evidence was generated within an authorised Ubuntu virtual machine.
 
 | ID | Evidence | Description |
 |---|---|---|
-| 01 | [Hostname.png](Hostname.png) | Initial hostname process execution identified through audit telemetry. |
+| 01 | [01-hostname.png](01-hostname.png) | Initial hostname process execution identified through audit telemetry. |
 | 02 | [02-parent-process.png](02-parent-process.png) | Bash parent process, PID 3622, executing the diagnostic script. |
 | 03 | [03-child-processes.png](03-child-processes.png) | Seven child processes associated with the same Bash parent process. |
 
