@@ -36,7 +36,7 @@ All evidence was generated within an authorised Ubuntu virtual machine.
 |---|---|---|
 | 04 | [04-ssh-failed-authentication.png](04-ssh-failed-authentication.png) | Three failed SSH password authentication attempts within 34 seconds. |
 | 05 | [05-ssh-successful-login.png](05-ssh-successful-login.png) | Successful SSH authentication at 13:36:27 following the simulated failures. |
-| 06 | [06-ssh-post-login-execution.png](06-ssh-post-login-execution.png) | Four external commands correlated with audit session 10. |
+| 06 | [06-ssh-post-login-execution.webp.png](06-ssh-post-login-execution.webp.png) | Four external commands correlated with audit session 10. |
 
 [View Full Investigation](../../investigations/ssh-brute-force.md)
 
