@@ -2,17 +2,45 @@
 
 ## Project Overview
 
-This project demonstrates practical Security Operations Centre (SOC) investigation techniques through Linux endpoint monitoring, SSH authentication analysis, process execution analysis and Bash history investigation.
+A hands-on cybersecurity portfolio project demonstrating practical Security Operations Centre (SOC) investigation techniques using native Linux security telemetry.
 
-All investigations were conducted within a personal SOC home lab using an authorised Ubuntu virtual machine.
+The project covers three interconnected investigations:
 
-The project focuses on identifying potentially suspicious behaviours, analysing security telemetry, correlating evidence and documenting findings using the MITRE ATT&CK framework.
+- Linux process execution and parent-child process analysis.
+- SSH authentication failures and post-login activity.
+- Bash command history and diagnostic script analysis.
 
-**Project Status:** Investigation Completed
+The investigations demonstrate security event triage, evidence correlation, timeline reconstruction and MITRE ATT&CK mapping.
+
+All activities were conducted within an authorised Ubuntu virtual machine for educational and defensive cybersecurity purposes.
+
+**Project Status:** Investigations Completed
 
 **Environment:** Personal SOC Home Lab
 
 **Investigation Date:** 4 December 2026
+
+## Project Highlights
+
+| Metric | Result |
+|---|---|
+| Completed Investigations | 3 |
+| Evidence Screenshots | 9 |
+| Correlated Child Processes | 7 |
+| Simulated SSH Authentication Failures | 3 |
+| External Post-Login Processes | 4 |
+| MITRE ATT&CK Technique and Sub-Technique IDs | 7 |
+
+## Quick Navigation
+
+- [Lab Environment](#lab-environment)
+- [Investigation Workflow](#investigation-workflow)
+- [Investigation Reports](#investigation-reports)
+- [MITRE ATT&CK Mapping](#mitre-attck-mapping)
+- [Practical SOC Skills](#practical-soc-skills-demonstrated)
+- [Evidence Repository](#evidence-repository)
+- [Investigation Limitations](#investigation-limitations)
+
 
 ## Project Objectives
 
@@ -135,19 +163,6 @@ Historical command entries were compared with audit telemetry collected during t
 
 These mappings represent behaviours reproduced within a controlled laboratory. They do not establish malicious intent or unauthorised access.
 
-## Investigation Summary
-
-| Metric | Result |
-|---|---|
-| Completed Investigations | 3 |
-| Original Evidence Screenshots | 9 |
-| Diagnostic Script Child Processes | 7 |
-| Simulated SSH Authentication Failures | 3 |
-| Selected Successful SSH Login | 1 |
-| Correlated SSH Audit Session | 10 |
-| External Post-Login Processes Identified | 4 |
-| MITRE ATT&CK Technique and Sub-Technique IDs | 7 |
-
 ## Tools and Technologies
 
 - Linux — Ubuntu 24.04.5 LTS
@@ -225,9 +240,10 @@ soc-linux-threat-detection/
 
 ## Evidence Repository
 
-All nine screenshots were generated within the personal Ubuntu SOC home lab.
+The evidence directory contains nine investigative screenshots, together with descriptions and links to the corresponding investigation reports.
 
-The evidence directory contains the original investigative screenshots converted to PNG format, together with descriptions and links to the corresponding investigation reports.
+These screenshots support the documented findings but do not constitute a complete forensic acquisition.
+
 
 **[View Complete Evidence Index](evidence/screenshots/README.md)**
 
@@ -263,6 +279,22 @@ By combining Linux audit telemetry, SSH authentication logs and Bash history art
 - [Ubuntu — Journalctl Manual](https://manpages.ubuntu.com/manpages/noble/en/man1/journalctl.1.html)
 - [Ubuntu — OpenSSH Server](https://documentation.ubuntu.com/server/how-to/security/openssh-server/)
 - [GNU Bash — History Facilities](https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html)
+
+## Future Development
+
+Planned improvements to this project include:
+
+- Reproducible laboratory setup documentation.
+- Documented SSH authentication detection logic.
+- Linux process execution detection rules.
+- Detection validation and false-positive testing.
+- Raw security log collection.
+- SHA-256 evidence integrity verification.
+- Centralised Linux security monitoring.
+- SIEM integration and security alert investigation.
+
+These improvements represent future development objectives rather than completed implementations.
+
 
 ## Author
 
