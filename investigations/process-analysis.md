@@ -39,7 +39,7 @@ The hostname process was identified using the following command:
 sudo ausearch -i -x hostname -ts recent
 ```
 
-![Hostname Process](../evidence/screenshots/Hostname.png)
+![Hostname Process](../evidence/screenshots/01-hostname.png)
 
 ### Findings
 
