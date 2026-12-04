@@ -105,6 +105,23 @@ to determine whether it was malicious or legitimate.
 
 [View Full Investigation Report](investigations/process-analysis.md)
 
+### Investigation 02 — SSH Brute Force Detection
+
+**Status:** Initial triage completed
+
+This investigation focused on suspicious SSH authentication activity and post-login process analysis using Linux Auditd.
+
+Key findings:
+
+- Four failed SSH authentication attempts.
+- Successful login following repeated authentication failures.
+- Correlation of source IP and target account.
+- Reconstruction of the authentication timeline.
+- Investigation of SSH session 174.
+- Potential MITRE ATT&CK T1110.001 activity.
+- No confirmed account compromise in the available evidence.
+
+[View Full SSH Investigation Report](investigations/ssh-brute-force.md)
 
 ## Evidence
 
