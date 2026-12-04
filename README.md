@@ -85,11 +85,45 @@ Technique mappings will be validated against investigation evidence.
 
 ## Investigation Findings
 
-Pending further evidence collection and analysis.
+### Investigation 01 — Linux Process Execution & Discovery
+
+**Status:** Initial analysis completed
+
+The investigation identified multiple system discovery
+commands executed by a common parent process.
+
+Key findings:
+
+- Successful execution of the hostname command.
+- Identification of parent-child process relationships.
+- Correlation of multiple system discovery commands.
+- Analysis of Linux audit logs using Ausearch.
+- Behavioural mapping to MITRE ATT&CK T1082.
+
+The observed activity requires additional context
+to determine whether it was malicious or legitimate.
+
+[View Full Investigation Report](investigations/process-analysis.md)
+
 
 ## Evidence
 
-Screenshots and sanitised log extracts will be added as the investigation progresses.
+The following screenshots document the investigation
+performed using Linux Auditd.
+
+### Hostname Execution
+
+![Hostname Execution](evidence/screenshots/Hostname.png)
+
+### Parent Process Analysis
+
+![Parent Process](evidence/screenshots/02-parent-process.png)
+
+### Child Process Analysis
+
+![Child Processes](evidence/screenshots/03-child-processes.png)
+
+[View Evidence Directory](evidence/screenshots/)
 
 ## Skills Developed
 
