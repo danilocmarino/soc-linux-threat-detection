@@ -123,6 +123,30 @@ Key findings:
 
 [View Full SSH Investigation Report](investigations/ssh-brute-force.md)
 
+### Investigation 03 — Bash History & Script Analysis
+
+**Status:** Initial analysis completed
+
+This investigation focused on Bash command history,
+static shell script analysis and correlation with
+previously observed Linux audit events.
+
+Key findings:
+
+- Identification of a user Bash history file.
+- Analysis of historical command-line activity.
+- Identification of shell script editing and execution.
+- Static analysis of the debug.sh script.
+- Correlation with previously observed process execution.
+- Identification of system diagnostic commands.
+- Behavioural mapping to MITRE ATT&CK T1082, T1057 and T1059.004.
+- Differentiation between potentially suspicious behaviour and likely administrative activity.
+
+The available evidence was consistent with administrative
+system diagnostics. Malicious intent was not established.
+
+[View Full Bash History Investigation Report](investigations/bash-history-analysis.md)
+
 ## Evidence
 
 The following screenshots document the investigation
