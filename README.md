@@ -30,6 +30,7 @@ All activities were conducted within an authorised Ubuntu virtual machine for ed
 | Simulated SSH Authentication Failures | 3 |
 | External Post-Login Processes | 4 |
 | MITRE ATT&CK Technique and Sub-Technique IDs | 7 |
+| Documented Detection Use Cases | 4 |
 
 ## Quick Navigation
 
@@ -41,6 +42,7 @@ All activities were conducted within an authorised Ubuntu virtual machine for ed
 - [Evidence Repository](#evidence-repository)
 - [Investigation Limitations](#investigation-limitations)
 - [Laboratory Setup Guide](lab-setup/README.md)
+- [Linux Threat Detection Rules](detections/README.md)
 
 
 ## Project Objectives
@@ -287,8 +289,6 @@ By combining Linux audit telemetry, SSH authentication logs and Bash history art
 
 Planned improvements to this project include:
 
-- Documented SSH authentication detection logic.
-- Linux process execution detection rules.
 - Detection validation and false-positive testing.
 - Raw security log collection.
 - SHA-256 evidence integrity verification.
