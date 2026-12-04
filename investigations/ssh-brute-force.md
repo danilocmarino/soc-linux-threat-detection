@@ -30,7 +30,7 @@ sudo ausearch -m USER_AUTH -sv no -i
 
 ### Evidence
 
-![Failed SSH Authentication](../evidence/screenshots/04-ssh-failed-authentication.webp)
+![Failed SSH Authentication](../evidence/screenshots/04-ssh-failed-authentication.webp.png)
 
 ### Findings
 
@@ -61,7 +61,7 @@ sudo ausearch -m USER_LOGIN -i
 
 ### Evidence
 
-![Successful SSH Login](../evidence/screenshots/05-ssh-successful-login.webp)
+![Successful SSH Login](../evidence/screenshots/05-ssh-successful-login.webp.png)
 
 ### Findings
 
@@ -117,7 +117,7 @@ sudo ausearch --session 174 -m EXECVE -i
 
 ### Evidence
 
-![Post-Login Execution](../evidence/screenshots/06-ssh-post-login-execution.webp)
+![Post-Login Execution](../evidence/screenshots/06-ssh-post-login-execution.webp.png)
 
 ### Findings
 
