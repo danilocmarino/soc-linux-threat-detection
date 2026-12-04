@@ -166,4 +166,116 @@ graph TD
 | Technique ID | Technique | Observed Behaviour |
 |---|---|---|
 | T1059.004 | Unix Shell | Bash command and script execution |
-| T1082 | System Information Discovery | Hostname
+| T1082 | System Information Discovery | Host, operating system, CPU and resource information |
+| T1033 | System Owner/User Discovery | User and group identification through whoami and id |
+| T1057 | Process Discovery | Running process enumeration through ps aux |
+
+The MITRE ATT&CK mappings describe behaviours that may be associated with adversarial discovery activities.
+
+However, all observed commands were intentionally executed within an authorised laboratory. The presence of these commands alone does not establish malicious intent.
+
+## 9. Evidence Assessment
+
+| Evidence Source | Finding | Limitation |
+|---|---|---|
+| Bash History | Relevant system discovery commands | May be incomplete or modified |
+| Script Contents | Seven diagnostic commands | Does not independently prove execution |
+| Linux Audit Records | Seven child processes associated with PID 3622 | Limited to configured audit rules |
+| SSH Audit Session | Four external commands associated with session 10 | Bash builtins may not generate execve events |
+
+The correlation of multiple evidence sources provided a stronger basis for reconstructing the laboratory activity than relying on Bash history alone.
+
+The absence of bash debug.sh from the filtered history output did not invalidate the independent process execution evidence recorded by auditd.
+
+A successful execve event confirms successful executable invocation, but does not establish that the invoked program completed successfully.
+
+## 10. SOC Analyst Assessment
+
+| Assessment Field | Result |
+|---|---|
+| Activity | System discovery and diagnostic script execution |
+| Classification | Authorised laboratory activity |
+| Script | /home/danilo/debug.sh |
+| Parent Process | Bash |
+| Parent PID | 3622 |
+| Associated Child Processes | 7 |
+| SSH Audit Session | 10 |
+| Malicious Activity | Not established |
+| Confirmed Compromise | None identified |
+| Disposition | Closed — authorised laboratory activity |
+
+Although system discovery commands are commonly used for legitimate administration, similar behaviour may warrant investigation when associated with unexpected authentication events, unusual parent processes or unauthorised accounts.
+
+The diagnostic script and the SSH session represent separate activity sequences correlated through their respective evidence sources.
+
+## 11. Detection and Response Recommendations
+
+Recommended defensive measures include:
+
+- Monitoring unexpected Bash script execution.
+- Correlating shell activity with authentication events.
+- Investigating unusual parent-child process relationships.
+- Identifying clusters of system discovery commands within short time periods.
+- Reviewing suspicious script contents, ownership and permissions.
+- Maintaining centralised Linux audit logging.
+- Preserving relevant command history and audit records during incident investigations.
+- Establishing baselines for legitimate administrative activities.
+
+In a production environment, detection logic should consider execution context, account privileges, process ancestry and expected administrative behaviour to reduce false positives.
+
+These recommendations represent proposed defensive measures and were not independently validated during this investigation.
+
+## 12. Investigation Limitations
+
+- Bash history is not a tamper-resistant forensic evidence source.
+- Commands may be excluded from history depending on shell configuration.
+- History entries may not be written to disk immediately.
+- History line numbers do not independently establish execution timestamps.
+- File modification timestamps do not establish when individual commands were executed.
+- Bash builtin commands may not generate separate execve events.
+- The audit configuration monitored 64-bit execve system calls.
+- Script contents alone do not prove that every command was executed.
+- Successful execve events do not establish successful program completion.
+- Selected screenshots do not represent a complete forensic acquisition.
+- The investigation was limited to a controlled Ubuntu virtual machine.
+
+## 13. Investigation Conclusion
+
+This investigation demonstrated how Bash command history, script contents and Linux audit telemetry can be combined to reconstruct security-relevant endpoint activity.
+
+The analysis identified system discovery commands associated with SSH audit session 10 and independently correlated seven child processes with the diagnostic Bash script executed by parent PID 3622.
+
+The investigation also demonstrated the importance of understanding the limitations of individual evidence sources and validating findings through independent telemetry.
+
+All observed activities were consistent with the authorised personal SOC home lab scenario.
+
+No malicious compromise or unauthorised activity was established.
+
+**Investigation Status: Completed**
+
+## 14. Skills Demonstrated
+
+- Linux endpoint investigation
+- Bash history analysis
+- Script inspection
+- Process execution analysis
+- Parent-child process correlation
+- Linux audit telemetry analysis
+- Cross-source evidence correlation
+- MITRE ATT&CK mapping
+- Security event triage
+- False-positive assessment
+- Technical investigation documentation
+
+## 15. References
+
+- [MITRE ATT&CK — T1059.004: Unix Shell](https://attack.mitre.org/techniques/T1059/004/)
+- [MITRE ATT&CK — T1082: System Information Discovery](https://attack.mitre.org/techniques/T1082/)
+- [MITRE ATT&CK — T1033: System Owner/User Discovery](https://attack.mitre.org/techniques/T1033/)
+- [MITRE ATT&CK — T1057: Process Discovery](https://attack.mitre.org/techniques/T1057/)
+- [GNU Bash — History Facilities](https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html)
+- [GNU Bash — Bash History Builtins](https://www.gnu.org/software/bash/manual/html_node/Bash-History-Builtins.html)
+- [Ubuntu — Ausearch Manual](https://manpages.ubuntu.com/manpages/noble/en/man8/ausearch.8.html)
+- [Ubuntu — Auditctl Manual](https://manpages.ubuntu.com/manpages/noble/en/man8/auditctl.8.html)
+- [Linux — Execve Manual](https://man7.org/linux/man-pages/man2/execve.2.html)
+
