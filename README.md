@@ -70,7 +70,21 @@ sudo ausearch -m USER_AUTH -sv no -i
 
 ## MITRE ATT&CK Mapping
 
-Potential techniques to investigate:
+The following techniques were identified or considered
+during the three Linux security investigations.
+
+| Technique | ID | Assessment |
+|---|---|---|
+| [Brute Force](https://attack.mitre.org/techniques/T1110/) | T1110 | Potential |
+| [Password Guessing](https://attack.mitre.org/techniques/T1110/001/) | T1110.001 | Potential |
+| [Valid Accounts](https://attack.mitre.org/techniques/T1078/) | T1078 | Requires validation |
+| [Unix Shell](https://attack.mitre.org/techniques/T1059/004/) | T1059.004 | Observed behaviour |
+| [System Information Discovery](https://attack.mitre.org/techniques/T1082/) | T1082 | Observed behaviour |
+| [Process Discovery](https://attack.mitre.org/techniques/T1057/) | T1057 | Identified in script |
+
+These mappings describe observed behaviours and
+investigation hypotheses. They do not establish
+malicious intent or confirmed account compromise.
 
 | Technique | ID |
 |---|---|
